@@ -371,7 +371,7 @@
     <nav class="nav-links">
       <a href="#demo">Demonstração ao Vivo</a>
       <a href="#planos">Planos &amp; Acesso</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSec_pTuIPj5Wkny9IzMBcwBmQjKWw1JOl9GYVGT8m6ypkWY-Q/viewform" target="_blank" rel="noopener" onclick="trackSmokeEvent('click_forms_topo', 'Menu Superior - Responder Pesquisa')">Responder Pesquisa (5 min) ↗</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSec_pTuIPj5Wkny9IzMBcwBmQjKWw1JOl9GYVGT8m6ypkWY-Q/viewform" target="_blank" rel="noopener" onclick="trackSmokeEvent('click_forms_topo', 'Menu Superior - Responder Pesquisa')">Responder Pesquisa (4 min) ↗</a>
       <button class="btn" onclick="openWaitlist('Topo - Testar Beta')">Testar meu Deck</button>
     </nav>
   </header>
@@ -435,7 +435,7 @@
         <div class="demo-tabs">
           <button class="deck-tab active" onclick="selectDemoDeck(0, this)">1. Zurgo Stormrender (Bracket 2 · Mardu)</button>
           <button class="deck-tab" onclick="selectDemoDeck(1, this)">2. Braids, Arisen Nightmare (Bracket 3 · Mono-B)</button>
-          <button class="deck-tab" onclick="selectDemoDeck(2, this)">3. Winota, Joiner of Forces (Bracket 4 · cEDH)</button>
+          <button class="deck-tab" onclick="selectDemoDeck(2, this)">3. Winota, Joiner of Forces (Bracket 5 · cEDH)</button>
         </div>
       </div>
 
@@ -556,12 +556,12 @@
   <section class="section" id="pesquisa">
     <div class="sec-head">
       <span class="sec-idx">03 · CONSTRUÇÃO ABERTA COM A COMUNIDADE</span>
-      <h2>Ajude a priorizar as próximas funções (leva 3 minutos)</h2>
+      <h2>Ajude a priorizar as próximas funções (leva 4 minutos)</h2>
       <p>
         Estamos selecionando os primeiros jogadores brasileiros de Commander para testar o Web App gratuitamente. Conte para a gente qual é a sua maior dor na hora de montar ou orçar um deck:
       </p>
       <div style="margin-top:1.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSec_pTuIPj5Wkny9IzMBcwBmQjKWw1JOl9GYVGT8m6ypkWY-Q/viewform" target="_blank" rel="noopener" class="btn btn-amber" onclick="trackSmokeEvent('click_forms_secao', 'Secao 03 - Responder Google Forms')">Responder Pesquisa no Google Forms (5 min) ↗</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSec_pTuIPj5Wkny9IzMBcwBmQjKWw1JOl9GYVGT8m6ypkWY-Q/viewform" target="_blank" rel="noopener" class="btn btn-amber" onclick="trackSmokeEvent('click_forms_secao', 'Secao 03 - Responder Google Forms')">Responder Pesquisa no Google Forms (4 min) ↗</a>
         <button class="btn btn-outline" onclick="openWaitlist('Secao Pesquisa - Quero Participar do Beta')">Inscrever meu Deck no Beta Fechado</button>
       </div>
     </div>
@@ -592,7 +592,7 @@
       </form>
       <div id="modal-success" style="display:none; padding:1rem; background:var(--ice); border-left:4px solid var(--teal); font-size:0.88rem; color:var(--indigo);">
         <strong style="display:block; margin-bottom:0.4rem;">✓ Pronto! Seu interesse foi registrado.</strong>
-        <span>Enquanto liberamos seu convite do Beta, ajude a priorizar as funções respondendo nossa pesquisa rápida (5 min):</span>
+        <span>Enquanto liberamos seu convite do Beta, ajude a priorizar as funções respondendo nossa pesquisa rápida (4 min):</span>
         <div style="margin-top:0.75rem;">
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSec_pTuIPj5Wkny9IzMBcwBmQjKWw1JOl9GYVGT8m6ypkWY-Q/viewform" target="_blank" rel="noopener" class="btn btn-amber" style="width:100%;" onclick="trackSmokeEvent('click_forms_pos_modal', 'Modal Sucesso - Ir para Google Forms')">Responder Pesquisa Oficial no Google Forms ↗</a>
         </div>
@@ -644,7 +644,7 @@
         ]
       },
       {
-        title: 'Winota, Joiner of Forces — Bracket 4 (cEDH / Stax Snowball)',
+        title: 'Winota, Joiner of Forces — Bracket 5 (cEDH / Stax Snowball)',
         sub: 'CMC Médio: 2.12 · Chegada projetada da Comandante: Turno 2–3 · Boros Hatebears',
         price: 'R$ 1.840,00',
         ramp: '15 peças (89%)',
@@ -668,6 +668,39 @@
     // Cole abaixo a URL do Web App do Apps Script (Implantar > Nova implantação > App da Web)
     const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzke1nq0-vMDSn3HmbxdWwlY26Dg_bSXU0iZvMkQ4f0uWicLCZ8LjMK6owJYbiVjJshvg/exec';
 
+    const EM_ENDERECO_LOCAL = (function () {
+      const host = window.location.hostname;
+      return !/^https?:$/.test(window.location.protocol)
+        || host === 'localhost'
+        || host.endsWith('.localhost')
+        || /^127(\.\d{1,3}){3}$/.test(host)
+        || ['[::1]', '[::]', '0.0.0.0'].includes(host);
+    })();
+    if (EM_ENDERECO_LOCAL) {
+      console.info('[telemetria] Endereço local: nenhum evento é enviado para a planilha do time.');
+    }
+
+    const SMOKE_SESSION_ID = (function () {
+      try {
+        let sid = sessionStorage.getItem('lorem_cmd_sid');
+        if (!sid) {
+          sid = Math.random().toString(36).slice(2, 10);
+          sessionStorage.setItem('lorem_cmd_sid', sid);
+        }
+        return sid;
+      } catch (e) {
+        return Math.random().toString(36).slice(2, 10);
+      }
+    })();
+
+    const SMOKE_ORIGEM = (function () {
+      const params = new URLSearchParams(window.location.search);
+      const utm = params.get('utm_source') || params.get('origem') || '';
+      const rid = params.get('rid') || '';
+      const base = utm ? 'utm:' + utm : (document.referrer || 'direto');
+      return base + (rid ? ' | rid:' + rid : '') + ' | sid:' + SMOKE_SESSION_ID;
+    })();
+
     function trackSmokeEvent(tipo_evento, plano_ou_acao, extras = {}) {
       const payload = {
         ts: new Date().toISOString(),
@@ -676,7 +709,7 @@
         contato: extras.contato || '',
         deck: extras.deck || '',
         dor: extras.dor || '',
-        referrer: document.referrer || 'direto',
+        referrer: SMOKE_ORIGEM,
         ua: navigator.userAgent
       };
       try {
@@ -685,7 +718,7 @@
         localStorage.setItem('lorem_cmd_smoke_clicks', JSON.stringify(logs));
       } catch (e) {}
 
-      if (SHEETS_WEBHOOK_URL) {
+      if (SHEETS_WEBHOOK_URL && !EM_ENDERECO_LOCAL) {
         try {
           fetch(SHEETS_WEBHOOK_URL, {
             method: 'POST',

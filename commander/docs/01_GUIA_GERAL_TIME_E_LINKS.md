@@ -24,7 +24,7 @@ Jogadores brasileiros de Commander usam ferramentas estrangeiras em inglês (Mox
 | **Guia Visual do Estúdio** | https://girinox.github.io/lorem-studio-guia-visual/ | Manual de marca, motor generativo SVG e UI Kit do Lorem Studio |
 | **Pitch Deck (Sociedade)** | https://girinox.github.io/lorem-studio-guia-visual/pitch/ | Apresentação interativa do estúdio para sócios e parceiros |
 | **Landing Page (Smoke Test)** | https://girinox.github.io/lorem-studio-guia-visual/commander/ | Página de teste de demanda do Analisador Commander BR |
-| **Pesquisa (Google Forms)** | https://docs.google.com/forms/d/e/1FAIpQLSec_pTuIPj5Wkny9IzMBcwBmQjKWw1JOl9GYVGT8m6ypkWY-Q/viewform | Questionário rápido (14 perguntas, 5 min) para jogadores |
+| **Pesquisa (Google Forms)** | https://docs.google.com/forms/d/e/1FAIpQLSec_pTuIPj5Wkny9IzMBcwBmQjKWw1JOl9GYVGT8m6ypkWY-Q/viewform | Questionário rápido (14 perguntas, 4 min) para jogadores |
 | **Planilha Mestra (Drive)** | https://docs.google.com/spreadsheets/d/1LNxXq3R2dn3hF_YOTjHSAt75P16VXXU2w3LkmDWFcFI/edit | Recebe ao vivo as respostas do Forms + cliques/cadastros da Landing Page |
 | **Repositório Git (Web/UI)** | https://github.com/GirinoX/lorem-studio-guia-visual | Código-fonte do Guia Visual, Pitch Deck e Landing Page |
 

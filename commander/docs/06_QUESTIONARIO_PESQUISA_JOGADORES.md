@@ -1,15 +1,21 @@
 # Questionário: Jogadores de Commander no Brasil
 
 > Pronto para colar no Google Forms. Cada pergunta indica o **tipo de campo**.
-> Tempo estimado: 5 a 7 minutos. Divulgar nos grupos de WhatsApp, Discord e Reddit.
+> Tempo estimado: 4 minutos. Divulgar nos grupos de WhatsApp, Discord e Reddit.
 
 ---
 
 ## Título do formulário
-**Como você monta seus decks de Commander? (pesquisa rápida, 5 min)**
+**Como você monta seus decks de Commander? (pesquisa rápida, 4 min)**
 
 ## Descrição
 Estamos estudando como os jogadores brasileiros de Commander montam, ajustam e cotam seus decks. São 14 perguntas rápidas e as respostas são anônimas. No final, você pode deixar seu contato se quiser testar uma ferramenta nova antes de todo mundo.
+
+## Mensagem de confirmação (pós-envio)
+> Valeu demais por responder! 🙏 Suas respostas vão ajudar a construir uma ferramenta feita sob medida para a comunidade brasileira de Commander.
+>
+> Se quiser espiar uma prévia interativa do projeto (com exemplos reais de análise de deck, bracket e trocas em R\$), acesse aqui:
+> https://girinox.github.io/lorem-studio-guia-visual/commander/?utm_source=pos_forms
 
 ---
 
@@ -122,7 +128,7 @@ Deixe seu WhatsApp, e-mail ou usuário do Discord.
 
 ## Mensagem de divulgação (para os grupos)
 
-> Fala, pessoal! Estou fazendo uma pesquisa rápida (5 min) sobre como a galera monta e cota decks de Commander aqui no Brasil: bracket, preço em R\$, upgrades… Se puderem responder, ajuda muito! As respostas são anônimas, e quem quiser pode deixar o contato para testar uma ferramenta nova primeiro. 🙏
+> Fala, pessoal! Estou fazendo uma pesquisa rápida (4 min) sobre como a galera monta e cota decks de Commander aqui no Brasil: bracket, preço em R\$, upgrades… Se puderem responder, ajuda muito! As respostas são anônimas, e quem quiser pode deixar o contato para testar uma ferramenta nova primeiro. 🙏
 > [link do formulário]
 
 ---
