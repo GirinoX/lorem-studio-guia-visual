@@ -34,6 +34,7 @@
     </nav>
 
     <div class="bar-switches">
+      <button id="btn-search" class="utility-button" type="button" aria-keyshortcuts="Control+K Meta+K /">Buscar <kbd>Ctrl K</kbd></button>
       <button id="btn-global-regenerate" class="cta-regenerate">
         <span class="icon-spin">↻</span> Nova Instância
       </button>
@@ -66,6 +67,7 @@
       <div class="live-card-footer">
         <button id="btn-hero-new" class="btn-small">Gerar Nova Instância</button>
         <button id="btn-hero-svg" class="btn-small btn-outline">Baixar SVG</button>
+        <button id="btn-hero-copy-svg" class="btn-small btn-outline" type="button">Copiar SVG</button>
       </div>
     </div>
   </section>
@@ -129,6 +131,7 @@
         <div id="main-generator-canvas" class="main-generator-canvas">
           <!-- SVG renderizado via JS -->
         </div>
+        <button id="btn-stage-copy-svg" class="utility-button stage-copy" type="button">Copiar SVG</button>
 
         <div class="stage-metadata-bar">
           <div><span class="meta-key">SEED:</span> <code id="meta-seed">LRM-2026</code></div>
@@ -457,6 +460,7 @@
     </div>
 
     <!-- Especificação Técnica do UI Kit (4 Pilares) -->
+    <button id="btn-copy-tokens" class="utility-button" type="button">Copiar CSS</button>
     <div class="uikit-principles-strip">
       <div class="uikit-principle-cell">
         <span class="uikit-p-code">RAIO DE BORDA · 00</span>
@@ -487,6 +491,7 @@
         <div class="uikit-panel-header">
           <span class="uikit-panel-id">COMPONENTE 01 · AÇÕES &amp; NAVEGAÇÃO</span>
           <span class="uikit-token-tag">height: 40px · radius: 0px</span>
+          <button class="utility-button copy-panel-html" type="button">Copiar HTML</button>
         </div>
 
         <div class="uikit-panel-body">
@@ -545,6 +550,7 @@
         <div class="uikit-panel-header">
           <span class="uikit-panel-id">COMPONENTE 02 · ENTRADA DE DADOS &amp; CONTROLES</span>
           <span class="uikit-token-tag">border: 1.5px solid #23265F</span>
+          <button class="utility-button copy-panel-html" type="button">Copiar HTML</button>
         </div>
 
         <div class="uikit-panel-body">
@@ -561,7 +567,7 @@
               <div class="lk-field">
                 <label>FILTRO DE COMANDO</label>
                 <div class="lk-input-wrap">
-                  <input type="text" class="lk-input" placeholder="Buscar ferramenta ou rota..." />
+                  <input type="text" id="uikit-search-trigger" class="lk-input" placeholder="Buscar ferramenta ou rota..." readonly aria-label="Abrir busca" aria-haspopup="dialog" />
                   <kbd class="lk-kbd">CTRL + K</kbd>
                 </div>
               </div>
@@ -604,6 +610,7 @@
         <button id="btn-regenerate-mockups" class="lk-btn lk-btn-amber" style="height:32px; padding:0 0.85rem; font-size:0.75rem;">
           ↻ Sortear Instância na Interface
         </button>
+        <button class="utility-button copy-shell-html" type="button">Copiar HTML</button>
       </div>
 
       <!-- Barra de Topo da Aplicação (App Header) -->
@@ -774,7 +781,18 @@
     </div>
   </footer>
 
-  <div id="toast-notification" class="toast-notification">Copiado para a área de transferência!</div>
+  <dialog id="command-palette" class="command-palette" aria-labelledby="command-title">
+    <div class="command-header">
+      <label id="command-title" for="command-search">Buscar no manual</label>
+      <button id="command-close" class="utility-button" type="button" aria-label="Fechar busca">Esc ×</button>
+    </div>
+    <input id="command-search" class="command-search" type="search" placeholder="Seções, cores ou componentes..." autocomplete="off" role="combobox" aria-expanded="true" aria-controls="command-results" aria-autocomplete="list" />
+    <div id="command-results" class="command-results" role="listbox" aria-label="Resultados da busca"></div>
+    <p id="command-empty" class="command-empty" hidden>Nenhum resultado encontrado.</p>
+    <div class="command-hint">↑ ↓ Navegar · Enter Selecionar · Esc Fechar</div>
+  </dialog>
+
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite">Copiado para a área de transferência!</div>
 
   <script src="app.js"></script>
 </body>
